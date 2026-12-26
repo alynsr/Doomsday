@@ -11,6 +11,16 @@
 
 ---
 
+> ### 📷 How to add your screenshots
+> Each red **EVIDENCE** box below is a placeholder. To insert a screenshot, replace the italic *"Insert screenshot"* line inside the box with:
+> ```html
+> <img src="screenshots/00-portal.png" width="820">
+> ```
+> (use the filename already written in that box). Put your image files in a folder named **`screenshots/`** next to this README.
+> **Easiest method:** edit this file on GitHub's website and **drag your image straight into the box** — GitHub uploads it and inserts the link automatically.
+
+---
+
 ## 📑 Table of Contents
 1. [Executive Summary](#1-executive-summary)
 2. [Lab Environment](#2-lab-environment)
@@ -35,10 +45,10 @@ During this assessment I achieved a **near-complete compromise** of the target, 
 
 > **Headline achievement:** Full exploitation of the web application (authentication bypass, database exfiltration, arbitrary file read), a multi-protocol credential pivot (HTTP → POP3 → AES-encrypted archive), and **self-directed reverse engineering** that recovered the device-control client, patched its protections, and produced a working account-forgery exploit — supported by full root-cause analysis at the assembly level.
 
-<div align="center" style="border:3px solid #e01010; padding:10px; margin:16px 0; background:#fff5f5;">
-<p style="color:#e01010; font-weight:bold; margin:0 0 6px 0;">📸 EVIDENCE #00 — Target web portal (Stheno Corporation countdown / doomsday theme)</p>
-<img src="screenshots/00-portal.png" alt="Stheno portal" width="820">
-<!-- Paste your screenshot of the Stheno login portal / countdown page here -->
+<div align="center" style="border:3px solid #e01010; background:#fff5f5; padding:14px; margin:16px 0;">
+<p style="color:#e01010; font-weight:bold; margin:0;">📸 EVIDENCE #00 — Target web portal (Stheno Corporation countdown / doomsday theme)</p>
+<p style="color:#9a9a9a; font-style:italic; margin:8px 0 0 0;">⬇ Insert screenshot &nbsp;·&nbsp; save as <code>screenshots/00-portal.png</code></p>
+<!-- Replace the italic line above with:  <img src="screenshots/00-portal.png" width="820">  -->
 </div>
 
 ---
@@ -55,10 +65,10 @@ During this assessment I achieved a **near-complete compromise** of the target, 
 
 > ⚙️ **Setup note:** The box ships as **two** VMs that must co-exist on the same Host-Only network. A dual-DHCP IP conflict initially caused the targets to collide; this was resolved by re-importing both OVAs cleanly and letting VirtualBox's DHCP assign the intended `.105` / `.107` addresses. Adapter 2 was repointed to *VirtualBox Host-Only Ethernet Adapter* to fix the `vboxnet0 not found` import error on Windows.
 
-<div align="center" style="border:3px solid #e01010; padding:10px; margin:16px 0; background:#fff5f5;">
-<p style="color:#e01010; font-weight:bold; margin:0 0 6px 0;">📸 EVIDENCE #01 — Network discovery (arp-scan / netdiscover showing .105 and .107)</p>
-<img src="screenshots/01-network-discovery.png" alt="Network discovery" width="820">
-<!-- Paste arp-scan / netdiscover output here -->
+<div align="center" style="border:3px solid #e01010; background:#fff5f5; padding:14px; margin:16px 0;">
+<p style="color:#e01010; font-weight:bold; margin:0;">📸 EVIDENCE #01 — Network discovery (arp-scan / netdiscover showing .105 and .107)</p>
+<p style="color:#9a9a9a; font-style:italic; margin:8px 0 0 0;">⬇ Insert screenshot &nbsp;·&nbsp; save as <code>screenshots/01-network-discovery.png</code></p>
+<!-- Replace the italic line above with:  <img src="screenshots/01-network-discovery.png" width="820">  -->
 </div>
 
 ---
@@ -90,10 +100,10 @@ nmap -sS -sV -p- -T4 192.168.56.105
 | 80/tcp | HTTP | Apache httpd 2.4.38 (Debian) |
 | 20507/tcp | Custom | **Stheno Corporation Login Portal** |
 
-<div align="center" style="border:3px solid #e01010; padding:10px; margin:16px 0; background:#fff5f5;">
-<p style="color:#e01010; font-weight:bold; margin:0 0 6px 0;">📸 EVIDENCE #02 — Nmap full TCP scan (ports 21, 80, 20507 open)</p>
-<img src="screenshots/02-nmap.png" alt="Nmap scan" width="820">
-<!-- Paste full nmap -sV output here -->
+<div align="center" style="border:3px solid #e01010; background:#fff5f5; padding:14px; margin:16px 0;">
+<p style="color:#e01010; font-weight:bold; margin:0;">📸 EVIDENCE #02 — Nmap full TCP scan (ports 21, 80, 20507 open)</p>
+<p style="color:#9a9a9a; font-style:italic; margin:8px 0 0 0;">⬇ Insert screenshot &nbsp;·&nbsp; save as <code>screenshots/02-nmap.png</code></p>
+<!-- Replace the italic line above with:  <img src="screenshots/02-nmap.png" width="820">  -->
 </div>
 
 ### 4.2 Web Content Discovery
@@ -107,10 +117,10 @@ Discovered paths of interest:
 - `/resources/` → `USER-M.ttf`, `logoWhite.png`
 - `/login/` → `index.php` (the injectable endpoint)
 
-<div align="center" style="border:3px solid #e01010; padding:10px; margin:16px 0; background:#fff5f5;">
-<p style="color:#e01010; font-weight:bold; margin:0 0 6px 0;">📸 EVIDENCE #03 — Directory brute-force (dirb) revealing /flag/, /login/, /resources/</p>
-<img src="screenshots/03-dirb.png" alt="dirb output" width="820">
-<!-- Paste dirb results here -->
+<div align="center" style="border:3px solid #e01010; background:#fff5f5; padding:14px; margin:16px 0;">
+<p style="color:#e01010; font-weight:bold; margin:0;">📸 EVIDENCE #03 — Directory brute-force (dirb) revealing /flag/, /login/, /resources/</p>
+<p style="color:#9a9a9a; font-style:italic; margin:8px 0 0 0;">⬇ Insert screenshot &nbsp;·&nbsp; save as <code>screenshots/03-dirb.png</code></p>
+<!-- Replace the italic line above with:  <img src="screenshots/03-dirb.png" width="820">  -->
 </div>
 
 ---
@@ -128,10 +138,10 @@ Password:  (anything)
 
 This grants an **Administrator** session (`accountType = 1`; the schema also defines `-1 = SFO`, `2 = Developer`).
 
-<div align="center" style="border:3px solid #e01010; padding:10px; margin:16px 0; background:#fff5f5;">
-<p style="color:#e01010; font-weight:bold; margin:0 0 6px 0;">📸 EVIDENCE #04 — SQLi authentication bypass → Administrator panel</p>
-<img src="screenshots/04-sqli-bypass.png" alt="SQLi bypass" width="820">
-<!-- Paste the admin panel reached via admin' -- - here -->
+<div align="center" style="border:3px solid #e01010; background:#fff5f5; padding:14px; margin:16px 0;">
+<p style="color:#e01010; font-weight:bold; margin:0;">📸 EVIDENCE #04 — SQLi authentication bypass → Administrator panel</p>
+<p style="color:#9a9a9a; font-style:italic; margin:8px 0 0 0;">⬇ Insert screenshot &nbsp;·&nbsp; save as <code>screenshots/04-sqli-bypass.png</code></p>
+<!-- Replace the italic line above with:  <img src="screenshots/04-sqli-bypass.png" width="820">  -->
 </div>
 
 ### 5.2 SQL Injection — UNION Data Extraction &nbsp;`[CWE-89]`
@@ -142,10 +152,10 @@ The authenticated "Query Email" form (`qUser` parameter) is injectable with a UN
 qUser:  ' UNION SELECT <columns> FROM users-- -
 ```
 
-<div align="center" style="border:3px solid #e01010; padding:10px; margin:16px 0; background:#fff5f5;">
-<p style="color:#e01010; font-weight:bold; margin:0 0 6px 0;">📸 EVIDENCE #05 — UNION-based DB dump (8 MD5 password hashes)</p>
-<img src="screenshots/05-union-dump.png" alt="DB dump" width="820">
-<!-- Paste the UNION dump of users/hashes here -->
+<div align="center" style="border:3px solid #e01010; background:#fff5f5; padding:14px; margin:16px 0;">
+<p style="color:#e01010; font-weight:bold; margin:0;">📸 EVIDENCE #05 — UNION-based DB dump (8 MD5 password hashes)</p>
+<p style="color:#9a9a9a; font-style:italic; margin:8px 0 0 0;">⬇ Insert screenshot &nbsp;·&nbsp; save as <code>screenshots/05-union-dump.png</code></p>
+<!-- Replace the italic line above with:  <img src="screenshots/05-union-dump.png" width="820">  -->
 </div>
 
 ### 5.3 SQL Injection — Arbitrary File Read via `LOAD_FILE()` &nbsp;`[CWE-73 / CWE-22]`
@@ -165,10 +175,10 @@ $pass="WAhYfKJYe4xHk58MvRBhUGtcL2a5sq"; $dbname="users";
 
 It also revealed the developer download path: `/login/A4YzJuxf6RxxNQF9/SthenoDev.zip`.
 
-<div align="center" style="border:3px solid #e01010; padding:10px; margin:16px 0; background:#fff5f5;">
-<p style="color:#e01010; font-weight:bold; margin:0 0 6px 0;">📸 EVIDENCE #06 — LOAD_FILE read of /etc/passwd + PHP source (hard-coded DB creds)</p>
-<img src="screenshots/06-loadfile.png" alt="LOAD_FILE" width="820">
-<!-- Paste /etc/passwd and/or the leaked PHP source here -->
+<div align="center" style="border:3px solid #e01010; background:#fff5f5; padding:14px; margin:16px 0;">
+<p style="color:#e01010; font-weight:bold; margin:0;">📸 EVIDENCE #06 — LOAD_FILE read of /etc/passwd + PHP source (hard-coded DB creds)</p>
+<p style="color:#9a9a9a; font-style:italic; margin:8px 0 0 0;">⬇ Insert screenshot &nbsp;·&nbsp; save as <code>screenshots/06-loadfile.png</code></p>
+<!-- Replace the italic line above with:  <img src="screenshots/06-loadfile.png" width="820">  -->
 </div>
 
 ### 5.4 Offline Password Cracking &nbsp;`[CWE-521 / CWE-916]`
@@ -181,10 +191,10 @@ john --format=raw-md5 hashes.txt --wordlist=/usr/share/wordlists/rockyou.txt
 
 **Recovered credential:** `robert : dexter`
 
-<div align="center" style="border:3px solid #e01010; padding:10px; margin:16px 0; background:#fff5f5;">
-<p style="color:#e01010; font-weight:bold; margin:0 0 6px 0;">📸 EVIDENCE #07 — John the Ripper cracking robert's hash (robert:dexter)</p>
-<img src="screenshots/07-john.png" alt="John crack" width="820">
-<!-- Paste the john --show output here -->
+<div align="center" style="border:3px solid #e01010; background:#fff5f5; padding:14px; margin:16px 0;">
+<p style="color:#e01010; font-weight:bold; margin:0;">📸 EVIDENCE #07 — John the Ripper cracking robert's hash (robert:dexter)</p>
+<p style="color:#9a9a9a; font-style:italic; margin:8px 0 0 0;">⬇ Insert screenshot &nbsp;·&nbsp; save as <code>screenshots/07-john.png</code></p>
+<!-- Replace the italic line above with:  <img src="screenshots/07-john.png" width="820">  -->
 </div>
 
 ### 5.5 Protocol Pivot — POP3 Mailbox Access &nbsp;`[CWE-200]`
@@ -204,10 +214,10 @@ Robert's mail disclosed three critical secrets:
 - **Developer tool temporary password:** `E3!fBv$3`
 - **Facility door code:** `7589`
 
-<div align="center" style="border:3px solid #e01010; padding:10px; margin:16px 0; background:#fff5f5;">
-<p style="color:#e01010; font-weight:bold; margin:0 0 6px 0;">📸 EVIDENCE #08 — POP3 mailbox contents (zip password + dev password + door code)</p>
-<img src="screenshots/08-pop3.png" alt="POP3 mailbox" width="820">
-<!-- Paste the POP3 RETR mailbox output here -->
+<div align="center" style="border:3px solid #e01010; background:#fff5f5; padding:14px; margin:16px 0;">
+<p style="color:#e01010; font-weight:bold; margin:0;">📸 EVIDENCE #08 — POP3 mailbox contents (zip password + dev password + door code)</p>
+<p style="color:#9a9a9a; font-style:italic; margin:8px 0 0 0;">⬇ Insert screenshot &nbsp;·&nbsp; save as <code>screenshots/08-pop3.png</code></p>
+<!-- Replace the italic line above with:  <img src="screenshots/08-pop3.png" width="820">  -->
 </div>
 
 ### 5.6 AES-Encrypted Archive Cracking & Extraction
@@ -220,10 +230,10 @@ The developer archive uses AES encryption (7-Zip "method 99"). The password reco
 
 **Contents:** `SthenoDevTool` (ELF binary — the device-control client), `Project Atlas.pdf` (device interface documentation), `STHENODEV.mp4`.
 
-<div align="center" style="border:3px solid #e01010; padding:10px; margin:16px 0; background:#fff5f5;">
-<p style="color:#e01010; font-weight:bold; margin:0 0 6px 0;">📸 EVIDENCE #09 — Extracting the AES-encrypted developer archive</p>
-<img src="screenshots/09-zip-extract.png" alt="Zip extract" width="820">
-<!-- Paste the 7z extraction of SthenoDev.zip here -->
+<div align="center" style="border:3px solid #e01010; background:#fff5f5; padding:14px; margin:16px 0;">
+<p style="color:#e01010; font-weight:bold; margin:0;">📸 EVIDENCE #09 — Extracting the AES-encrypted developer archive</p>
+<p style="color:#9a9a9a; font-style:italic; margin:8px 0 0 0;">⬇ Insert screenshot &nbsp;·&nbsp; save as <code>screenshots/09-zip-extract.png</code></p>
+<!-- Replace the italic line above with:  <img src="screenshots/09-zip-extract.png" width="820">  -->
 </div>
 
 ---
@@ -244,16 +254,16 @@ The developer build deliberately contains **three anti-tamper "sabotages"** that
 
 After patching, the client successfully performed the challenge-response handshake and reached the server's **`[ Login Portal ]`** — the gateway to the developer shell.
 
-<div align="center" style="border:3px solid #e01010; padding:10px; margin:16px 0; background:#fff5f5;">
-<p style="color:#e01010; font-weight:bold; margin:0 0 6px 0;">📸 EVIDENCE #10 — radare2 disassembly of a sabotage + the applied NOP patch</p>
-<img src="screenshots/10-r2-patch.png" alt="radare2 patch" width="820">
-<!-- Paste a radare2 pdf/pd screenshot showing one patch (before/after) here -->
+<div align="center" style="border:3px solid #e01010; background:#fff5f5; padding:14px; margin:16px 0;">
+<p style="color:#e01010; font-weight:bold; margin:0;">📸 EVIDENCE #10 — radare2 disassembly of a sabotage + the applied NOP patch</p>
+<p style="color:#9a9a9a; font-style:italic; margin:8px 0 0 0;">⬇ Insert screenshot &nbsp;·&nbsp; save as <code>screenshots/10-r2-patch.png</code></p>
+<!-- Replace the italic line above with:  <img src="screenshots/10-r2-patch.png" width="820">  -->
 </div>
 
-<div align="center" style="border:3px solid #e01010; padding:10px; margin:16px 0; background:#fff5f5;">
-<p style="color:#e01010; font-weight:bold; margin:0 0 6px 0;">📸 EVIDENCE #11 — Patched client reaching the Stheno Dev Login Portal</p>
-<img src="screenshots/11-dev-portal.png" alt="Dev login portal" width="820">
-<!-- Paste the patched devtool reaching the [ Login Portal ] menu here -->
+<div align="center" style="border:3px solid #e01010; background:#fff5f5; padding:14px; margin:16px 0;">
+<p style="color:#e01010; font-weight:bold; margin:0;">📸 EVIDENCE #11 — Patched client reaching the Stheno Dev Login Portal</p>
+<p style="color:#9a9a9a; font-style:italic; margin:8px 0 0 0;">⬇ Insert screenshot &nbsp;·&nbsp; save as <code>screenshots/11-dev-portal.png</code></p>
+<!-- Replace the italic line above with:  <img src="screenshots/11-dev-portal.png" width="820">  -->
 </div>
 
 ### 6.1 Protocol Challenge Mechanism (analysed)
@@ -284,9 +294,9 @@ Because `+` is not sanitised, an attacker can embed `+1` inside the *password* f
 ```text
 Create Account →  username: pwn      password: pwned+1
    Stored record on server:  pwn:pwned+1+0
-                                  └┬─┘│└┬┘
-                           password │ └── SaveUser's "+0" (ignored)
-                                    └──── injected "+1"  → isApproved() returns TRUE
+                                  |__|  |__|
+                           password      SaveUser's "+0" (ignored)
+                                 injected "+1"  → isApproved() returns TRUE
 
 Login         →  username: pwn      password: pwned     (stops at first '+')
    Result: Login Successful  →  Profile shows "1. Shell Access"
@@ -294,16 +304,16 @@ Login         →  username: pwn      password: pwned     (stops at first '+')
 
 This is a classic **improper-neutralisation / broken-access-control** flaw (`CWE-20`, `CWE-74`, `CWE-287`, `CWE-639`): the approval state is derived from unsanitised, user-controlled input.
 
-<div align="center" style="border:3px solid #e01010; padding:10px; margin:16px 0; background:#fff5f5;">
-<p style="color:#e01010; font-weight:bold; margin:0 0 6px 0;">📸 EVIDENCE #12 — isApproved() / SaveUser() / Login() disassembly proving the flaw</p>
-<img src="screenshots/12-forge-analysis.png" alt="Forge root cause" width="820">
-<!-- Paste a radare2 disassembly screenshot of isApproved or SaveUser here -->
+<div align="center" style="border:3px solid #e01010; background:#fff5f5; padding:14px; margin:16px 0;">
+<p style="color:#e01010; font-weight:bold; margin:0;">📸 EVIDENCE #12 — isApproved() / SaveUser() / Login() disassembly proving the flaw</p>
+<p style="color:#9a9a9a; font-style:italic; margin:8px 0 0 0;">⬇ Insert screenshot &nbsp;·&nbsp; save as <code>screenshots/12-forge-analysis.png</code></p>
+<!-- Replace the italic line above with:  <img src="screenshots/12-forge-analysis.png" width="820">  -->
 </div>
 
-<div align="center" style="border:3px solid #e01010; padding:10px; margin:16px 0; background:#fff5f5;">
-<p style="color:#e01010; font-weight:bold; margin:0 0 6px 0;">📸 EVIDENCE #13 — Forged account creation (pwn / pwned+1) on the dev portal</p>
-<img src="screenshots/13-forge-create.png" alt="Forge account" width="820">
-<!-- Paste the Create Account step for pwn/pwned+1 here -->
+<div align="center" style="border:3px solid #e01010; background:#fff5f5; padding:14px; margin:16px 0;">
+<p style="color:#e01010; font-weight:bold; margin:0;">📸 EVIDENCE #13 — Forged account creation (pwn / pwned+1) on the dev portal</p>
+<p style="color:#9a9a9a; font-style:italic; margin:8px 0 0 0;">⬇ Insert screenshot &nbsp;·&nbsp; save as <code>screenshots/13-forge-create.png</code></p>
+<!-- Replace the italic line above with:  <img src="screenshots/13-forge-create.png" width="820">  -->
 </div>
 
 ---
@@ -329,10 +339,10 @@ In the interest of professional integrity, I document the exact end-state of thi
 
 The exploit itself is **sound and fully documented**; only the unstable custom binary/VM prevented the final interactive step. Given more stable execution conditions, the forged `+1` account would yield the developer shell and, through the device-control interfaces documented in *Project Atlas* (`TEMPRQ`, `RQTHURST`, `FLIGHTPLAN`, etc.), disarm the countdown.
 
-<div align="center" style="border:3px solid #e01010; padding:10px; margin:16px 0; background:#fff5f5;">
-<p style="color:#e01010; font-weight:bold; margin:0 0 6px 0;">📸 EVIDENCE #14 — Documented blocker: empty-challenge std::out_of_range crash</p>
-<img src="screenshots/14-crash.png" alt="Challenge crash" width="820">
-<!-- Paste the out_of_range crash screenshot here -->
+<div align="center" style="border:3px solid #e01010; background:#fff5f5; padding:14px; margin:16px 0;">
+<p style="color:#e01010; font-weight:bold; margin:0;">📸 EVIDENCE #14 — Documented blocker: empty-challenge std::out_of_range crash</p>
+<p style="color:#9a9a9a; font-style:italic; margin:8px 0 0 0;">⬇ Insert screenshot &nbsp;·&nbsp; save as <code>screenshots/14-crash.png</code></p>
+<!-- Replace the italic line above with:  <img src="screenshots/14-crash.png" width="820">  -->
 </div>
 
 ---
@@ -380,10 +390,10 @@ arp-scan --interface=eth1 192.168.56.0/24
 nmap -sS -sV -p- -T4 192.168.56.105
 dirb http://192.168.56.105/ /usr/share/wordlists/dirb/big.txt
 
-# SQLi — auth bypass
+# SQLi - auth bypass
 Username: admin' -- -
 
-# SQLi — arbitrary file read
+# SQLi - arbitrary file read
 ' UNION SELECT LOAD_FILE('/etc/passwd')-- -
 ' UNION SELECT LOAD_FILE('/var/www/html/login/index.php')-- -
 
@@ -405,7 +415,7 @@ r2 -A ./SthenoDevTool
 
 # Authentication-bypass forge
 Create Account: pwn / pwned+1     # stored as pwn:pwned+1+0
-Login:          pwn / pwned       # isApproved() == TRUE → Shell Access
+Login:          pwn / pwned       # isApproved() == TRUE -> Shell Access
 ```
 
 ---
