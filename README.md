@@ -1,11 +1,13 @@
 # Doomsday: 1 — Vulnerability Analysis Lab Report
 
-**Course:** IKB21403 Vulnerability Analysis · UniKL MIIT
-**Student:** Alya · GitHub `alynsr`
+**Course:** IKB21403 Vulnerability Analysis
+
+**Student:** Alya Insyirah (B03)
+
 **Target:** VulnHub *The Office: Doomsday Device* (entry 627), by c0rruptedb1t
+
 **Outcome:** Full root on the control server · Device neutralised · Flag captured (100%)
 
-> Evidence screenshots are in [`screenshots/`](screenshots/). Each one is boxed in red and labelled with what it proves. GitHub does not display the red colour in Markdown, so the labels are also written out in text beside every image.
 
 ---
 
@@ -28,8 +30,6 @@
 15. [Recommendations and Remediation](#15-recommendations-and-remediation)
 16. [Lessons Learned](#16-lessons-learned)
 17. [Limitations](#17-limitations)
-18. [Appendix A — Evidence Index](#18-appendix-a--evidence-index)
-19. [Appendix B — Evidence Folder](#19-appendix-b--evidence-folder)
 
 ---
 
@@ -401,50 +401,3 @@ SQLi login bypass (V1)
 - The remediation advice is based on common standards (OWASP, CWE) and has not been tested against a patched copy of the target.
 
 ---
-
-## 18. Appendix A — Evidence Index
-
-| # | Evidence | Section | Image |
-|---|---|---|---|
-| 00 | Victory | 11 | `screenshots/00-victory.png` |
-| 01 | Network configuration | 2 | `screenshots/01-network.png` *(to add)* |
-| 02 | Nmap all-ports scan | 4 | `screenshots/02-nmap.png` |
-| 03 | Dirb enumeration | 5 | `screenshots/03-dirb.png` |
-| 04 | SQL injection bypass | 6.1 | `screenshots/04-sqli.png` |
-| 05 | LOAD_FILE file read | 6.2 | `screenshots/05-loadfile.png` |
-| 06 | POP3 pivot | 7.2 | `screenshots/06-pop3.png` |
-| 07 | Archive extracted | 7.3 | `screenshots/07-zip.png` |
-| 08 | Radare2 patch | 8.1 | `screenshots/08-r2-patch.png` |
-| 09 | Auth bypass to dev shell | 8.2 | `screenshots/09-forge.png` |
-| 10 | Reverse shell | 9.1 | `screenshots/10-revshell.png` |
-| 11 | Root shell | 9.2 | `screenshots/11-root.png` |
-| 12 | Loot | 9.3 | `screenshots/12-loot.png` |
-| 13 | Firmware pushed | 10.3 | `screenshots/13-updatefw.png` |
-| 14 | Flag | 11 | `screenshots/14-flag.png` |
-
----
-
-## 19. Appendix B — Evidence Folder
-
-All evidence is in the [`screenshots/`](screenshots/) folder. Every image is boxed in red with its label across the top, so the purpose of each capture is clear without reading the report.
-
-```
-Doomsday/
-├── README.md
-└── screenshots/
-    ├── 00-victory.png
-    ├── 01-network.png        (to add)
-    ├── 02-nmap.png
-    ├── 03-dirb.png
-    ├── 04-sqli.png
-    ├── 05-loadfile.png
-    ├── 06-pop3.png
-    ├── 07-zip.png
-    ├── 08-r2-patch.png
-    ├── 09-forge.png
-    ├── 10-revshell.png
-    ├── 11-root.png
-    ├── 12-loot.png
-    ├── 13-updatefw.png
-    └── 14-flag.png
-```
